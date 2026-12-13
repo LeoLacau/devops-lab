@@ -779,7 +779,7 @@ ln -sf "${SCANNER_HOME}/bin/sonar-scanner" \
 
 echo "Verificando instalação do SonarScanner..."
 
-sonar-scanner --version
+/usr/local/bin/sonar-scanner --version
 
 
 # Exibe se o serviço do SonarQube está ativo.
