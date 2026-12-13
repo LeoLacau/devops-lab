@@ -2,6 +2,7 @@ Vagrant.configure("2") do |config|
 
   config.vm.box = "generic/rocky9"
   config.vm.hostname = "sonarqube"
+  config.vm.synced_folder "../sonarqube-node-crud", "/projeto"
 
   config.vm.network "forwarded_port",
     guest: 9000,
