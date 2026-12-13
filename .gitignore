@@ -1,0 +1,10 @@
+# Estado interno do Vagrant (contém chaves privadas das VMs)
+.vagrant/
+# Arquivos compactados e temporarios
+*.rar
+chave.pub
+node_modules/
+target/
+.scannerwork/
+# Arquivos internos do Visual Studio
+.vs/
