@@ -1,0 +1,57 @@
+pipeline {
+    agent any
+
+    environment {
+        APP_SERVER = 'deploy@192.168.1.3'
+        APP_DIR    = '/opt/nodeapp'
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                // Baixa o codigo do repositorio GitHub
+                checkout scm
+                sh 'git log -1 --oneline'
+            }
+        }
+        stage('Build') {
+            steps {
+                dir('nodeapp') {
+                    // Valida a sintaxe do codigo Node.js
+                    sh 'node --version'
+                    sh 'node --check server.js'
+                }
+            }
+        }
+        stage('Test') {
+            steps {
+                dir('nodeapp') {
+                    // Confere se o package.json e valido
+                    sh 'node -e "require(\'./package.json\')"'
+                    echo 'Validacoes concluidas'
+                }
+            }
+        }
+        stage('Deploy') {
+            steps {
+                dir('nodeapp') {
+                    // Copia os arquivos para o app01 via SSH
+                    sh 'rsync -avz -e "ssh -o BatchMode=yes" server.js package.json ${APP_SERVER}:${APP_DIR}/'
+                    // Reinicia o servico da aplicacao
+                    sh 'ssh -o BatchMode=yes ${APP_SERVER} "sudo /usr/bin/systemctl restart nodeapp.service"'
+                }
+            }
+        }
+        stage('Verificacao') {
+            steps {
+                // Confirma que a aplicacao respondeu apos o deploy
+                sh 'sleep 3 && curl --fail http://192.168.1.3:3000/'
+            }
+        }
+    }
+
+    post {
+        success { echo 'Deploy concluido com sucesso!' }
+        failure { echo 'Falha no pipeline. Verifique o log.' }
+    }
+}

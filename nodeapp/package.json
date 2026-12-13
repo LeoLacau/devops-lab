@@ -1,0 +1,10 @@
+{
+    "name": "lab-jenkins",
+    "version": "2.0.0",
+    "private": true,
+    "description": "Aplicacao demonstrativa DevOps",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js"
+    }
+}
